@@ -4,6 +4,35 @@ function getCurrentDate() {
 	return day
 }
 
+/**
+ * 根据传入的时间戳，计算出距离当前时间的天数（超过30天转换为月）
+ * @param {Number} timestamp 时间戳
+ * @returns {String} 距离当前时间的天数（超过30天转换为月）
+ */
+function getDistanceDate(timestamp) {
+	console.log(timestamp, 'timestamp')
+	const date = new Date(timestamp)
+	const day = date.getDate()
+	const currentDay = getCurrentDate()
+	const distance = Math.abs(currentDay - day)
+	if (distance > 30) {
+		// 取整数部分
+		const month = Math.floor(distance / 30)
+		return `·${month}月前`
+	}
+	return `·${distance}天前`
+}
+
+function goto(url, params, options) {
+	uni.navigateTo({
+		url: url + '?' + params,
+		...options
+	})
+}
+
+
 export {
-	getCurrentDate
+	getCurrentDate,
+	getDistanceDate,
+	goto
 }

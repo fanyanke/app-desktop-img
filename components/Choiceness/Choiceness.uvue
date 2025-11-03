@@ -1,9 +1,9 @@
 <template>
 	<view class="choiceness-layout">
 		<view class="cover-list flex flex-row flex-wrap justify-center">
-			<view v-for="item in coverList" :key="item._id" class="cover-item">
-				<view class="update-time"></view>
-				<view class="classify-title"></view>
+			<view v-for="item in coverList" :key="item._id" class="cover-item rounded-md relative">
+				<view class="update-time pr-sm text-xs absolute top-0 z-9" :style="[getColor('#fff')]">{{item.updateTime}}</view>
+				<view class="classify-title absolute inset-b-0 z-9 text-center w-full" :style="[getColor('#fff')]">{{item.name}}</view>
 				<cover-image :src="item.picurl"></cover-image>
 			</view>
 		</view>
@@ -12,12 +12,19 @@
 
 <script lang="uts" setup>
 	import { getClassifyList } from '@/api/desktop-img.uts'
+	import { getDistanceDate } from '@/utils/comm.uts'
+	import { getColor } from "@/uni_modules/ucs-css"; 
 
 	const coverList = ref([])
 
 	onLoad(async () => {
 		const resp = await getClassifyList()
 		coverList.value = resp.data
+		coverList.value.forEach(item => {
+			item.updateTime = getDistanceDate(item.updateTime)
+		})
+		console.log(coverList.value);
+		
 	})
 </script>
 
@@ -27,10 +34,24 @@
 		margin-top: 30rpx;
 
 		.cover-list {
-			gap: 2%;
+			gap: 14rpx;
 			
 			.cover-item {
 				width: 32%;
+
+				.classify-title {
+					// 磨砂玻璃的背景
+					background-color: rgba(0, 0, 0, 0.5);
+					backdrop-filter: blur(10rpx);
+					min-height: 60rpx;
+					line-height: 60rpx;
+				}
+
+				.update-time {
+					background-color: #EC9371;
+					// 右下角圆角
+					border-radius: 0 4rpx 12rpx 0;
+				}
 			}
 		}
 
