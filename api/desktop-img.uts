@@ -1,0 +1,13 @@
+import http from "../utils/request";
+
+export const getBannerList = () => {
+	return http.get('/homeBanner')
+}
+
+export const getRecommendList = () => {
+	return http.get('/randomWall')
+}
+
+export const getClassifyList = () => {
+	return http.get('/classify')
+}

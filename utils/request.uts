@@ -1,0 +1,25 @@
+import { useRequest, useInterceptor } from '@/uni_modules/kux-request';
+
+const http = useRequest({
+	baseURL: 'https://tea.qingnian8.com/api/bizhi',
+	timeout: 30000,
+	header: {
+		'access-key': '544690'
+	}
+})
+
+const interceptor = useInterceptor()
+/* interceptor.useRequest(options => {
+	console.log(options, '请求拦截');
+	return options
+}) */
+
+interceptor.useResponse(resp => {
+	const { errCode } = resp
+	if (errCode === 0) {
+		return resp
+	}
+	throw Error(resp.errMsg)
+})
+
+export default http;

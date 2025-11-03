@@ -1,0 +1,9 @@
+function getCurrentDate() {
+	const date = new Date()
+	const day = date.getDate()
+	return day
+}
+
+export {
+	getCurrentDate
+}

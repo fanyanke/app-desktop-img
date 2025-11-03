@@ -1,0 +1,42 @@
+<template>
+	<view class="choiceness-layout">
+		<view class="cover-list flex flex-row flex-wrap justify-center">
+			<view v-for="item in coverList" :key="item._id" class="cover-item">
+				<view class="update-time"></view>
+				<view class="classify-title"></view>
+				<cover-image :src="item.picurl"></cover-image>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script lang="uts" setup>
+	import { getClassifyList } from '@/api/desktop-img.uts'
+
+	const coverList = ref([])
+
+	onLoad(async () => {
+		const resp = await getClassifyList()
+		coverList.value = resp.data
+	})
+</script>
+
+<style lang="scss" scoped>
+	.choiceness-layout {
+		padding-bottom: 16rpx;
+		margin-top: 30rpx;
+
+		.cover-list {
+			gap: 2%;
+			
+			.cover-item {
+				width: 32%;
+			}
+		}
+
+		cover-image {
+			height: 350rpx;
+			border-radius: 16rpx;
+		}
+	}
+</style>

@@ -1,0 +1,53 @@
+<template>
+	<view class="home-item-header flex justify-between flex-row items-center">
+		<text class="title">{{props.title}}</text>
+		<view class="right-container">
+			<view class="layout">
+				<view class="date flex flex-row items-center" v-if="props.rightType === 'date'">
+					<uni-icons color="#3BBA94" type="calendar" size="20"></uni-icons>
+					<text>{{getCurrentDate()}}号</text>
+				</view>
+				<view v-else class="btn" @click="goMore">More+</view>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script setup lang="uts">
+	import { getCurrentDate } from '@/utils/comm.uts'
+	const props = defineProps({
+		title: {
+			type: String,
+			default: '每日推荐',
+		},
+		rightType: {
+			type: String,
+			default: 'date',
+		},
+	})
+	function goMore() {
+		uni.switchTab({url: '/pages/classify/classify'})
+	}
+</script>
+
+<style lang="scss" scoped>
+	.home-item-header {
+		margin-top: 12rpx;
+		
+		.title {
+			color: #000;
+			font-size: 46rpx;
+		}
+		
+		.date {
+			gap: 4rpx;
+			text {
+				color: #3BBA94;
+			}
+		}
+		
+		.btn {
+			color: #999;
+		}
+	}
+</style>

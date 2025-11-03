@@ -1,0 +1,61 @@
+<template>
+	<view class="home-layout h-full">
+		<scroll-view scroll-y="true">
+			<view class="swiper-container">
+				<swiper class="swiper rounded-md" circular indicator-dots autoplay interval="3000"
+					indicator-active-color="#fff">
+					<swiper-item v-for="(item) in bannerList" :key="item._id">
+						<view class="swiper-item">
+							<cover-image :src="item.picurl"></cover-image>
+						</view>
+					</swiper-item>
+				</swiper>
+			</view>
+			<view class="notice bg h-45 mt-lg mb-xl rounded-3xl"></view>
+			
+			<view class="main-container">
+				<HomeItemHeader></HomeItemHeader>
+				<RecommendUvue />
+				<HomeItemHeader title="专题精选" rightType="more"></HomeItemHeader>
+				<Choiceness></Choiceness>
+			</view>
+		</scroll-view>
+	</view>
+</template>
+
+<script setup lang="uts">
+	import { RequestConfig } from '@/uni_modules/kux-request';
+	import { getBannerList } from '@/api/desktop-img.uts'
+	import HomeItemHeaderUvue from '@/components/HomeItemHeader/HomeItemHeader.uvue';
+	import RecommendUvue from '@/components/Recommend/Recommend.uvue';
+	import ChoicenessUvue from '@/components/Choiceness/Choiceness.uvue';
+
+	const bannerList = ref([])
+
+	onLoad(async () => {
+		const resp = await getBannerList()
+		bannerList.value = resp.data
+	})
+</script>
+
+<style lang="scss" scoped>
+	.home-layout {
+		overflow: auto;
+
+		.swiper {
+			height: 340rpx;
+		}
+
+		.swiper-item {
+			display: block;
+			height: 100%;
+			line-height: 300rpx;
+			text-align: center;
+			background-color: #baf;
+		}
+
+		.notice {
+			background-color: #bfa;
+		}
+	}
+</style>

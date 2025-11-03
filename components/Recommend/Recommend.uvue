@@ -1,0 +1,34 @@
+<template>
+	<view class="recommend-layout flex justify-around items-center flex-row">
+		<cover-image @click="goDetail(item)" v-for="item in picList" :key="item._id" :src="item.smallPicurl"></cover-image>
+	</view>
+</template>
+
+<script setup lang="uts">
+	import { getRecommendList } from '@/api/desktop-img.uts'
+
+	const picList = ref([])
+	
+	function goDetail(data) {
+	}
+
+	onLoad(async () => {
+		const resp = await getRecommendList();
+		picList.value = resp.data;
+	})
+</script>
+
+<style lang="scss" scoped>
+	.recommend-layout {
+		height: 440rpx;
+		gap: 18rpx;
+		margin-top: 30rpx;
+		margin-bottom: 30rpx;
+		overflow-x: auto;
+		
+		cover-image {
+			width: 200rpx;
+			border-radius: 16rpx;
+		}
+	}
+</style>
